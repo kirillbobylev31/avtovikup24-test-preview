@@ -78,7 +78,8 @@
   function openRecall(){
     setPop(false);
     if(window.jQuery && jQuery.fancybox){
-      jQuery.fancybox.open({href:'assets/recall-modal.html', type:'ajax', padding:0, autoSize:true, fitToView:true, closeBtn:true, helpers:{overlay:{locked:false}}});
+      var base=(window.app && app.fancyboxOptions && app.fancyboxOptions.popup) ? app.fancyboxOptions.popup : {padding:0, tpl:{closeBtn:'<a title="Close" class="fancybox-item fancybox-close" href="javascript:;">&#215</a>'}};
+        jQuery.fancybox.open(jQuery.extend({}, base, {href:'assets/recall-modal.html', type:'ajax', element:null}));
     }
   }
   window.LM24_openRecall=openRecall;
