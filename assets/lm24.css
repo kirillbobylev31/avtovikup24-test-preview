@@ -174,3 +174,14 @@ body.lm24-menu-lock #cookieWindow.cookie-window{display:none!important}
   #cookieWindow.cookie-window p{font-size:12px!important;line-height:1.35!important}
   #cookieWindow .btn{padding:8px 12px!important;font-size:12.5px!important}
 }
+
+/* v3: модалка «Обратный звонок» поверх нижней панели и cookie */
+.fancybox-overlay{z-index:1000000!important}
+.fancybox-wrap{z-index:1000010!important}
+@media (max-width:767px){
+  .fancybox-wrap.fancybox-mobile, .fancybox-wrap{max-width:calc(100vw - 24px)!important}
+}
+
+/* v3: тестовое уведомление поверх модалки */
+.lm24-backdrop{z-index:1000100!important}
+.lm24-toast{z-index:1000110!important}

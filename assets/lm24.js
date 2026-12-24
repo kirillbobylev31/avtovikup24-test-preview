@@ -74,7 +74,21 @@
     window.scrollTo({top:Math.max(0,y),behavior:'smooth'});
     setTimeout(function(){ var inp=t.querySelector('input[type=text], input[type=tel], input:not([type=hidden]):not([type=checkbox]):not([type=submit])'); if(inp && !mq()) inp.focus({preventScroll:true}); },700);
   }
-  bar.querySelector('.lm24-bar-est').addEventListener('click',scrollToForm);
+  /* v3: «Оценить» в нижней панели открывает модалку «Обратный звонок» (/include/forms/recall/) — локальная копия для теста */
+  function openRecall(){
+    setPop(false);
+    if(window.jQuery && jQuery.fancybox){
+      jQuery.fancybox.open({href:'assets/recall-modal.html', type:'ajax', padding:0, autoSize:true, fitToView:true, closeBtn:true, helpers:{overlay:{locked:false}}});
+    }
+  }
+  window.LM24_openRecall=openRecall;
+  bar.querySelector('.lm24-bar-est').addEventListener('click',function(e){ e.preventDefault(); openRecall(); });
+  document.addEventListener('click',function(e){
+    var a=e.target.closest && e.target.closest('a[href*="include/forms/recall"]');
+    if(!a) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    openRecall();
+  },true);
 
 
   /* нижняя панель: прячется при прокрутке вниз, возвращается при прокрутке вверх */
