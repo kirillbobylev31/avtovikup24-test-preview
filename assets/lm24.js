@@ -5,7 +5,7 @@
   var TEL='tel:+78123366380';
   var A=(window.LM24_ASSETS||'assets/');
   var page=document.body.getAttribute('data-lm24-page')||'';
-  var isService=page==='bitykh'||page==='lizing';
+  var isService=page==='bitykh'||page==='lizing'||page==='estimate'||page==='avtolombard'||!!document.querySelector('.lm-v3-page');
   if(isService) document.body.classList.add('lm24-service');
   function mq(){return window.matchMedia('(max-width:767px)').matches}
 
