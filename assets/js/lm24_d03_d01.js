@@ -50,7 +50,7 @@
     var mh=document.createElement('div');
     mh.className='lm24-mhead';
     mh.innerHTML='<button type="button" class="lm24-burger" aria-label="\u041c\u0435\u043d\u044e" aria-expanded="false"><span></span><span></span><span></span></button>'+
-      '<a class="lm24-logo" href="/"><img src="/images/logo.png" alt="Lion Motors"></a>'+
+      '<a class="lm24-logo" href="https://avtovikup24.com/"><img src="assets/img/13daf570_logo.webp" alt="Lion Motors"></a>'+
       '<a class="lm24-phone" href="'+TEL+'">8 (812) 336 63 80</a>'+
       '<a class="lm24-call" href="'+TEL+'" aria-label="\u041f\u043e\u0437\u0432\u043e\u043d\u0438\u0442\u044c"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></a>';
     menu.insertBefore(mh, menu.firstChild);
@@ -85,8 +85,8 @@
   var pop=document.createElement('div');
   pop.className='lm24-pop';
   pop.innerHTML='<p class="lm24-pop-t">\u041d\u0430\u043f\u0438\u0448\u0438\u0442\u0435 \u043d\u0430\u043c \u2014 \u043e\u0442\u0432\u0435\u0442\u0438\u043c \u0437\u0430 15\u201330 \u043c\u0438\u043d\u0443\u0442</p><div class="lm24-pop-row">'+
-    '<a class="lm24-max" href="'+MAX_URL+'" target="_blank" rel="noopener"><img src="/bitrix/templates/autocity_default/images/max-head.png" alt="">MAX</a>'+
-    '<a class="lm24-tg" href="'+TG_URL+'" target="_blank" rel="noopener"><img src="/bitrix/templates/autocity_default/images/Telegram-head.png" alt="">Telegram</a></div>';
+    '<a class="lm24-max" href="'+MAX_URL+'" target="_blank" rel="noopener"><img src="assets/img/6b3681bf_max-head.webp" alt="">MAX</a>'+
+    '<a class="lm24-tg" href="'+TG_URL+'" target="_blank" rel="noopener"><img src="assets/img/d7c91460_Telegram-head.webp" alt="">Telegram</a></div>';
   document.body.appendChild(pop);
 
   var wb=bar.querySelector('.lm24-bar-write');
