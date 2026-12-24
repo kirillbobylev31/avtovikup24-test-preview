@@ -1,0 +1,155 @@
+/* ===== LMAC-24 test: Д-03 + Д-01 (только тестовая версия) ===== */
+:root{--lm24-bar-h:62px;--lm24-orange:#F37021}
+.lm24-mhead,.lm24-bar,.lm24-pop,.lm24-hero-m,.lm24-toast{display:none}
+.lm24-test-badge{position:fixed;left:10px;top:50%;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;z-index:9990;background:rgba(243,112,33,.92);color:#fff;font:700 11px/1 'Montserrat',Arial,sans-serif;letter-spacing:.08em;padding:10px 5px;border-radius:6px;text-transform:uppercase;pointer-events:none}
+
+/* --- подсветка активного пункта меню (ПК) --- */
+.main-menu-nav > li.lm24-active > a{color:#FF8A2B!important;position:relative}
+.main-menu-nav > li.lm24-active > a:after{content:"";position:absolute;left:14px;right:14px;bottom:8px;height:2px;border-radius:2px;background:#FF7A00}
+.main-menu-nav .dropdown-menu li.lm24-active-sub > a,.main-menu-nav .dropdown-menu li.lm24-active-sub > a span{color:#FF8A2B!important;font-weight:700}
+
+/* --- куки: компактно --- */
+#cookieWindow.cookie-window{background:rgba(24,26,30,.96);border:1px solid #343942;box-shadow:0 10px 30px rgba(0,0,0,.45);color:#C9CCD3;font-size:12.5px;line-height:1.35}
+#cookieWindow.cookie-window a{color:#FF9A4D}
+#cookieWindow .btn{background:#F37021;color:#fff;border:0;border-radius:7px;font-weight:700}
+@media (min-width:768px){
+  #cookieWindow.cookie-window{left:18px!important;right:auto!important;bottom:18px!important;width:330px;max-width:calc(100vw - 36px);flex-direction:row;align-items:center;gap:12px;padding:10px 12px!important;border-radius:12px;justify-content:space-between}
+  #cookieWindow.cookie-window p{margin:0;font-size:12px;text-align:left}
+  #cookieWindow .btn{padding:7px 14px!important;font-size:13px;flex:0 0 auto;height:auto!important;line-height:1.2!important}
+  body.cookie-bar-on{padding-bottom:0!important}
+}
+
+/* --- Д-01: первый экран страницы услуги на ПК --- */
+@media (min-width:992px){
+  body.lm24-service .b-page__title{margin-top:10px!important}
+  body.lm24-service .b-page__title .js-brcrtitle{margin-bottom:12px!important}
+  body.lm24-service .b-page__title .page-header{margin:6px 0 14px!important}
+  body.lm24-service .lm-v3-page .lm-hero{padding-top:22px!important}
+  body.lm24-service .lm-v3-page .lm-hero-in{padding-bottom:22px!important}
+  body.lm24-service .lm-v3-page .lm-form{padding:20px 22px 18px!important}
+  body.lm24-service .lm-v3-page .lm-form p.lm-fsub{margin-bottom:12px!important}
+  body.lm24-service .lm-v3-page .lm-form .rsform .form-group{margin-bottom:9px!important}
+  body.lm24-service .lm-v3-page .lm-form .rsform .form-control{height:42px!important}
+  body.lm24-service .lm-v3-page .lm-form .rsform textarea.form-control{height:62px!important}
+  body.lm24-service .lm-v3-page .lm-form .rsform label:has(input[type=checkbox]){margin:2px 0 8px!important}
+  body.lm24-service .lm-v3-page .lm-form .rsform .rsform__bottom-ps{margin-bottom:6px!important}
+  body.lm24-service .lm-v3-page .lm-form .rsform .rsform__bottom-button .btn{padding:12px 15px!important}
+  body.lm24-service .lm-v3-page .lm-or{margin:10px 0 8px!important}
+  body.lm24-service .lm-v3-page .lm-mrow a{height:38px!important}
+}
+
+/* --- мобильная версия (<=767px) --- */
+@media (max-width:767px){
+  body .header{display:none!important}
+  body .b-mmenu{position:sticky;top:0;z-index:1040;background:#141619;border-bottom:1px solid #262A31;min-height:var(--lm24-bar-h)!important;height:var(--lm24-bar-h);padding:0!important;margin:0!important}
+  body .b-mmenu > .container{display:none!important}
+  body .b-mmenu > .navbar-toggle, body .b-mmenu > .b-mmenu__toggle{display:none!important}
+  .lm24-mhead{display:flex;align-items:center;gap:8px;height:var(--lm24-bar-h);padding:0 12px}
+  .lm24-mhead .lm24-burger{width:42px;height:42px;flex:0 0 42px;border-radius:10px;border:1px solid #3A3F48;background:#1C1F24;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0}
+  .lm24-mhead .lm24-burger span{display:block;width:18px;height:2px;background:#E6E7EA;border-radius:2px;transition:.2s}
+  .lm24-mhead.lm24-open .lm24-burger span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+  .lm24-mhead.lm24-open .lm24-burger span:nth-child(2){opacity:0}
+  .lm24-mhead.lm24-open .lm24-burger span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+  .lm24-mhead .lm24-logo{flex:1 1 auto;display:flex;align-items:center;min-width:0}
+  .lm24-mhead .lm24-logo img{height:40px;width:auto;max-width:130px;object-fit:contain;display:block}
+  .lm24-mhead .lm24-phone{color:#fff!important;font:700 13.5px/1 'Montserrat',Arial,sans-serif;white-space:nowrap;text-decoration:none!important}
+  .lm24-mhead .lm24-call{width:42px;height:42px;flex:0 0 42px;border-radius:50%;background:linear-gradient(180deg,#FF7A00,#F37021);display:flex;align-items:center;justify-content:center}
+  .lm24-mhead .lm24-call svg{width:20px;height:20px;fill:#fff}
+  /* мобильное меню */
+  body .b-mmenu.lm24-menu-open > .container{display:block!important;position:fixed;left:0;right:0;top:var(--lm24-bar-h);bottom:0;overflow:auto;background:#141619;padding:6px 0 90px!important;z-index:1041;width:100%!important;margin:0!important}
+  body .b-mmenu.lm24-menu-open > .container .row, body .b-mmenu.lm24-menu-open > .container [class*="col-"]{margin:0!important;padding:0!important;width:100%!important;float:none!important}
+  body .b-mmenu.lm24-menu-open .navbar-collapse{display:block!important;height:auto!important;max-height:none!important;overflow:visible!important;border:0!important;box-shadow:none!important;padding:0!important}
+  body .b-mmenu.lm24-menu-open .main-menu-nav{margin:0!important;float:none!important}
+  body .b-mmenu.lm24-menu-open .main-menu-nav > li{float:none!important;display:block!important;border-bottom:1px solid #242830}
+  body .b-mmenu.lm24-menu-open .main-menu-nav > li.invisible{display:none!important}
+  body .b-mmenu.lm24-menu-open .main-menu-nav > li > a{display:block;padding:14px 18px!important;font-size:16px!important;color:#E6E7EA!important}
+  body .b-mmenu.lm24-menu-open .main-menu-nav > li.lm24-active{background:#1C1F24;box-shadow:inset 3px 0 0 #FF7A00}
+  body .b-mmenu.lm24-menu-open .main-menu-nav > li.lm24-active > a{color:#FF8A2B!important}
+  body .b-mmenu.lm24-menu-open .main-menu-nav .dropdown-menu{position:static!important;float:none!important;display:none;background:#101214!important;border:0!important;box-shadow:none!important;padding:0 0 6px!important;margin:0!important;width:100%!important}
+  body .b-mmenu.lm24-menu-open .main-menu-nav > li.lm24-sub-open > .dropdown-menu{display:block!important}
+  body .b-mmenu.lm24-menu-open .main-menu-nav > li.lm24-active > .dropdown-menu{display:block!important}
+  body .b-mmenu.lm24-menu-open .main-menu-nav .dropdown-menu li a{padding:9px 18px 9px 32px!important;color:#B8BCC5!important;font-size:14.5px!important;display:block}
+  body .b-mmenu.lm24-menu-open .main-menu-nav .dropdown-menu li.lm24-active-sub a, body .b-mmenu.lm24-menu-open .main-menu-nav .dropdown-menu li.lm24-active-sub a span{color:#FF8A2B!important}
+  body .b-mmenu.lm24-menu-open .obrZv{display:block!important;padding:14px 18px!important}
+  body .b-mmenu.lm24-menu-open .obrZv a{display:block;text-align:center;background:linear-gradient(180deg,#FF7A00,#F37021);color:#fff!important;border-radius:10px;padding:13px;font-weight:700}
+  body.lm24-menu-lock{overflow:hidden}
+
+  /* нижняя панель */
+  .lm24-bar{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:0;right:0;bottom:0;height:calc(var(--lm24-bar-h) + env(safe-area-inset-bottom,0px));padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));gap:6px;background:rgba(18,19,22,.97);border-top:1px solid #2C313A;z-index:1050;box-shadow:0 -6px 20px rgba(0,0,0,.35)}
+  .lm24-bar a,.lm24-bar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:10px;border:0;background:#1F2329;color:#E6E7EA!important;font:600 11.5px/1 'Montserrat',Arial,sans-serif;text-decoration:none!important;padding:0;cursor:pointer}
+  .lm24-bar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .lm24-bar .lm24-bar-est{background:linear-gradient(180deg,#FF7A00,#F37021);color:#fff!important;font-weight:700}
+  .lm24-bar .lm24-bar-write[aria-expanded="true"]{background:#2B3040;color:#fff!important}
+  body{padding-bottom:calc(var(--lm24-bar-h) + 12px)!important}
+  body.cookie-bar-on{padding-bottom:calc(var(--lm24-bar-h) + 12px)!important}
+  #toTop{bottom:calc(var(--lm24-bar-h) + 14px)!important}
+
+  /* поповер мессенджеров */
+  .lm24-pop{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--lm24-bar-h) + 10px);width:min(340px,calc(100vw - 24px));background:#1C1F24;border:1px solid #343942;border-radius:14px;padding:12px;z-index:1051;box-shadow:0 16px 40px rgba(0,0,0,.55)}
+  .lm24-pop.lm24-show{display:block}
+  .lm24-pop .lm24-pop-t{color:#A9ADB6;font-size:12.5px;margin:0 0 8px;text-align:center}
+  .lm24-pop .lm24-pop-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .lm24-pop a{display:flex;align-items:center;justify-content:center;gap:8px;height:44px;border-radius:10px;font-weight:700;font-size:14px;color:#fff!important;text-decoration:none!important}
+  .lm24-pop a img{width:22px;height:22px}
+  .lm24-pop a.lm24-max{background:linear-gradient(135deg,#2a2f7a,#4b2a8c);border:1px solid #6F6BFF}
+  .lm24-pop a.lm24-tg{background:#1f6fa8;border:1px solid #2AABEE}
+
+  /* куки на мобилке: над нижней панелью, 1–2 строки */
+  #cookieWindow.cookie-window{left:8px!important;right:8px!important;bottom:calc(var(--lm24-bar-h) + 8px)!important;border-radius:10px;padding:7px 8px 7px 12px!important;gap:10px!important;flex-direction:row!important;align-items:center!important}
+  #cookieWindow.cookie-window p{margin:0!important;font-size:11.5px!important;line-height:1.3!important;text-align:left!important}
+  #cookieWindow .btn{padding:6px 12px!important;font-size:12.5px!important;flex:0 0 auto;height:auto!important;line-height:1.2!important;min-width:0!important}
+  body.lm24-pop-open #cookieWindow.cookie-window{display:none!important}
+
+  .lm24-test-badge{display:none}
+
+  /* Д-01: мобильный первый экран страницы услуги */
+  body.lm24-service .b-page__title{margin-top:8px!important}
+  body.lm24-service .b-page__title .js-brcrtitle{margin-bottom:8px!important}
+  body.lm24-service .b-page__title .page-header{margin:6px 0 10px!important}
+  body.lm24-service .b-page__title h1{font-size:27px!important;line-height:1.18!important}
+  body.lm24-service .lm-v3-page .lm-hero{padding-top:6px!important}
+  body.lm24-service .lm-v3-page .lm-hero-in{gap:18px!important}
+  body.lm24-service .lm-v3-page .lm-hero-in > div:first-child{display:flex;flex-direction:column}
+  body.lm24-service .lm-v3-page .lm-hero-cta{order:1;margin:0 0 14px!important}
+  body.lm24-service .lm-v3-page .lm-lead{order:2}
+  body.lm24-service .lm-v3-page .lm-usps{order:3}
+  .lm24-hero-m{order:1;display:block;margin:0 0 14px}
+  body.lm24-service .lm-v3-page .lm-hero-cta{display:none!important}
+  .lm24-hero-m .lm24-est{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:52px;border-radius:10px;background:linear-gradient(180deg,#FF7A00,#F37021);color:#fff!important;font-weight:800;font-size:17px;text-decoration:none!important;box-shadow:0 8px 22px rgba(243,112,33,.35)}
+  .lm24-hero-m .lm24-mrow2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+  .lm24-hero-m .lm24-mrow2 a{display:flex;align-items:center;justify-content:center;gap:7px;height:42px;border-radius:9px;font-weight:700;font-size:14px;color:#fff!important;text-decoration:none!important}
+  .lm24-hero-m .lm24-mrow2 a img{width:20px;height:20px}
+  .lm24-hero-m .lm24-mrow2 a.lm24-max{background:linear-gradient(135deg,#2a2f7a,#4b2a8c);border:1px solid #6F6BFF}
+  .lm24-hero-m .lm24-mrow2 a.lm24-tg{background:#1f6fa8;border:1px solid #2AABEE}
+  .lm24-hero-m .lm24-hint{margin:8px 0 0;text-align:center;color:#9CA1AB;font-size:12.5px}
+  body.lm24-service .lm-v3-page .lm-lead{font-size:15px!important}
+}
+@media (min-width:768px){ .lm24-hero-m{display:none!important} }
+
+/* тестовое уведомление */
+.lm24-toast{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:10000;max-width:min(420px,calc(100vw - 32px));background:#1C1F24;border:1px solid #FF7A00;border-radius:14px;color:#E6E7EA;padding:20px 22px;box-shadow:0 20px 60px rgba(0,0,0,.6);font:500 15px/1.45 'Montserrat',Arial,sans-serif;text-align:center}
+.lm24-toast.lm24-show{display:block}
+.lm24-toast b{display:block;color:#FF9A4D;font-size:16px;margin-bottom:6px}
+.lm24-toast button{margin-top:14px;background:linear-gradient(180deg,#FF7A00,#F37021);border:0;color:#fff;border-radius:8px;padding:9px 22px;font-weight:700}
+.lm24-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9999;display:none}
+.lm24-backdrop.lm24-show{display:block}
+
+/* мобильное меню: переопределяем выезжающую off-canvas панель шаблона */
+@media (max-width:767px){
+  body .b-mmenu{position:sticky!important;top:0!important;z-index:1040!important}
+  body .b-mmenu.lm24-menu-open{position:fixed!important;left:0;right:0;width:100%}
+  body .b-mmenu.lm24-menu-open > .container .navbar-collapse,
+  body .b-mmenu.lm24-menu-open > .container .navbar-responsive-collapse{position:static!important;transform:none!important;-webkit-transform:none!important;visibility:visible!important;width:100%!important;left:auto!important;right:auto!important;top:auto!important;background:transparent!important;padding:0!important;transition:none!important}
+  body .b-mmenu.lm24-menu-open > .container{top:var(--lm24-bar-h)!important;height:calc(100vh - var(--lm24-bar-h))!important;bottom:auto!important}
+  body .b-mmenu.lm24-menu-open > .container .row{display:block!important}
+  body .b-mmenu.lm24-menu-open .obrZv{position:static!important;width:100%!important}
+  body .b-mmenu.lm24-menu-open .main-menu-nav > li > a{justify-content:space-between}
+}
+@media (max-width:767px){
+  body .b-mmenu.lm24-menu-open > .container{position:fixed!important;left:0!important;right:0!important;width:100%!important;max-width:none!important}
+  body .b-mmenu.lm24-menu-open .navbar-collapse, body .b-mmenu.lm24-menu-open .main-menu-nav{width:100%!important;max-width:none!important}
+  body .b-mmenu.lm24-menu-open .main-menu-nav > li.lm24-active > .dropdown-menu,
+  body .b-mmenu.lm24-menu-open .main-menu-nav > li.open > .dropdown-menu{display:block!important}
+  body.lm24-menu-lock .lm24-bar{display:none!important}
+}
+body.lm24-menu-lock #cookieWindow.cookie-window{display:none!important}
