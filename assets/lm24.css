@@ -153,3 +153,24 @@
   body.lm24-menu-lock .lm24-bar{display:none!important}
 }
 body.lm24-menu-lock #cookieWindow.cookie-window{display:none!important}
+
+/* v2: нижняя панель скрывается при прокрутке вниз */
+@media (max-width:767px){
+  .lm24-bar{transition:transform .3s ease;will-change:transform}
+  .lm24-bar.lm24-bar-off{transform:translateY(110%);pointer-events:none}
+  #cookieWindow.cookie-window{transition:bottom .3s ease}
+  body.lm24-bar-hidden #cookieWindow.cookie-window{bottom:8px!important}
+}
+@media (prefers-reduced-motion:reduce){ .lm24-bar, #cookieWindow.cookie-window{transition:none!important} }
+
+/* v2: полный оригинальный текст cookie-баннера */
+@media (min-width:768px){
+  #cookieWindow.cookie-window{width:430px!important;padding:12px 14px!important;gap:14px!important}
+  #cookieWindow.cookie-window p{font-size:12.5px!important;line-height:1.4!important}
+  #cookieWindow .btn{padding:8px 14px!important}
+}
+@media (max-width:767px){
+  #cookieWindow.cookie-window{padding:9px 10px 9px 12px!important;gap:10px!important;align-items:center!important}
+  #cookieWindow.cookie-window p{font-size:12px!important;line-height:1.35!important}
+  #cookieWindow .btn{padding:8px 12px!important;font-size:12.5px!important}
+}

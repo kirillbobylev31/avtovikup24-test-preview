@@ -76,6 +76,34 @@
   }
   bar.querySelector('.lm24-bar-est').addEventListener('click',scrollToForm);
 
+
+  /* нижняя панель: прячется при прокрутке вниз, возвращается при прокрутке вверх */
+  (function(){
+    var lastY=window.pageYOffset||0, acc=0, hidden=false, ticking=false;
+    var TH=12;
+    function setHidden(v){
+      if(v===hidden) return;
+      hidden=v;
+      bar.classList.toggle('lm24-bar-off',v);
+      document.body.classList.toggle('lm24-bar-hidden',v);
+      bar.setAttribute('aria-hidden',v?'true':'false');
+    }
+    function onScroll(){
+      ticking=false;
+      var y=Math.max(0, window.pageYOffset||0);
+      var dy=y-lastY; lastY=y;
+      if(!mq()){ setHidden(false); acc=0; return; }
+      if(y<=10){ setHidden(false); acc=0; return; }
+      if(pop.classList.contains('lm24-show') || document.body.classList.contains('lm24-menu-lock')){ acc=0; return; }
+      if((dy>0 && acc<0) || (dy<0 && acc>0)) acc=0;
+      acc+=dy;
+      if(acc>TH){ setHidden(true); acc=0; }
+      else if(acc<-TH){ setHidden(false); acc=0; }
+    }
+    window.addEventListener('scroll',function(){ if(!ticking){ ticking=true; window.requestAnimationFrame(onScroll); } },{passive:true});
+    window.addEventListener('resize',function(){ if(!mq()) setHidden(false); });
+  })();
+
   /* Д-01 мобильный CTA в первом экране услуги */
   if(isService){
     var col=document.querySelector('.lm-hero-in > div:first-child');
@@ -83,8 +111,6 @@
       var m=document.createElement('div');
       m.className='lm24-hero-m';
       m.innerHTML='<a class="lm24-est" href="#lm-form">Оценить авто</a>'+
-        '<div class="lm24-mrow2"><a class="lm24-max" href="'+MAX_URL+'" target="_blank" rel="noopener"><img src="'+A+'bitrix/templates/autocity_default/images/max-head.png" alt="">MAX</a>'+
-        '<a class="lm24-tg" href="'+TG_URL+'" target="_blank" rel="noopener"><img src="'+A+'bitrix/templates/autocity_default/images/Telegram-head.png" alt="">Telegram</a></div>'+
         '<p class="lm24-hint">Оценка за 15–30 минут · выезд и эвакуатор 0 ₽ · 24/7</p>';
       col.insertBefore(m,col.firstChild);
       m.querySelector('.lm24-est').addEventListener('click',function(e){ e.preventDefault(); scrollToForm(); });
@@ -96,8 +122,8 @@
   var cw=document.getElementById('cookieWindow');
   if(cw){
     var p=cw.querySelector('p');
-    if(p) p.innerHTML='Используем cookie. <a href="https://avtovikup24.com/politika-cookies.php" target="_blank" rel="noopener">Подробнее</a>';
-    var cb=document.getElementById('cookieAccept'); if(cb) cb.textContent='ОК';
+    /* v2: полный оригинальный текст cookie-баннера с живого сайта сохранён */
+    var cb=document.getElementById('cookieAccept');
     if(cb) cb.addEventListener('click',function(){ setTimeout(function(){ document.body.classList.remove('cookie-bar-on'); },0); });
   }
 
